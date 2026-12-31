@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b20"><title>ARX Aviator Analyzer</title>
+<style>
+:root{--bg:#090711;--panel:#151024;--line:#30234b;--gold:#f5c45e;--purple:#9b6cff;--muted:#aaa2bd;--white:#f7f3ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#261345 0,transparent 35%),var(--bg);color:var(--white);font:15px system-ui,Arial}
+header{padding:24px 18px 16px;border-bottom:1px solid var(--line)}.brand{color:var(--gold);font-weight:900;letter-spacing:2px;font-size:12px}.hero{font-size:27px;font-weight:850;margin:6px 0}.sub{color:var(--muted);font-size:13px}
+main{max-width:850px;margin:auto;padding:16px;display:grid;gap:14px}.card{background:linear-gradient(145deg,#19122b,#100d1b);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 10px 35px #0005}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.tag{border:1px solid #5a4380;color:#d6c3ff;border-radius:30px;padding:5px 10px;font-size:11px}
+h2{font-size:16px;margin:0 0 12px}.metric{font-size:32px;font-weight:850;color:var(--gold)}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:#0d0a16;border:1px solid #302344;border-radius:12px;padding:12px}.tile b{display:block;font-size:19px;margin-top:4px}
+button{background:linear-gradient(90deg,#8d5be8,#6338b7);border:0;color:white;padding:11px 15px;border-radius:10px;font-weight:700;cursor:pointer}
+button.secondary{background:#241a36;border:1px solid var(--line)}.history{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:8px 10px;border-radius:9px;background:#21182f;border:1px solid #44315e;font-weight:700}.low{color:#ff9a9a}.mid{color:#f4cf74}.high{color:#8ce4b0}
+.notice{font-size:12px;line-height:1.5;color:#c9c1d6;background:#21182d;border-left:3px solid var(--gold);padding:11px;border-radius:8px}
+footer{text-align:center;color:#777084;font-size:11px;padding:8px 20px 28px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="brand">ARX GLOBAL PRESENTS</div><div class="hero">AVIATOR ANALYZER</div><div class="sub">History insights • Fairness education • Demo mode</div></header>
+<main>
+<section class="card"><div class="row"><h2>Dashboard</h2><span class="tag">DEMO DATA</span></div><div class="metric">ARX</div><div class="muted">Analyzer is running locally in demo mode.</div></section>
+<section class="card"><h2>Round statistics</h2><div class="grid">
+<div class="tile"><span class="muted">Rounds analyzed</span><b id="count">12</b></div>
+<div class="tile"><span class="muted">Below 2.00×</span><b id="low">5</b></div>
+<div class="tile"><span class="muted">2.00×–9.99×</span><b id="mid">4</b></div>
+<div class="tile"><span class="muted">10.00× or higher</span><b id="high">3</b></div>
+</div></section>
+<section class="card"><div class="row"><h2>Recent round history</h2><button class="secondary" onclick="refresh()">Refresh demo</button></div><div class="history" id="history"></div><p class="muted">These are illustrative sample values, not live game results.</p></section>
+<section class="card"><h2>Fairness checker guide</h2><p class="muted">Use the game's own official fairness/history page to verify completed rounds. A verifier needs the provider's published algorithm and the relevant revealed seed/round inputs.</p><div class="notice">This demo does not connect to or modify any gambling game, access private APIs, read your screen, or predict future crash points. A seed/hash check can verify past rounds only when the provider publishes enough information.</div></section>
+<section class="card"><h2>Live connection</h2><p class="muted">No authorized live-history API was provided. For a real integration, the game provider must offer a documented API or export that permits access. Do not share passwords, OTPs, session cookies, or private keys.</p><span class="tag">LIVE DATA: NOT CONNECTED</span></section>
+</main><footer>ARX AVIATOR ANALYZER • Educational demo • No betting advice or guaranteed predictions</footer>
+<script>
+const samples=[1.24,2.18,1.67,4.32,12.6,1.08,3.05,1.91,28.4,2.72,1.46,7.15];
+function render(a){document.getElementById('history').innerHTML=a.map(x=>`<span class="chip ${x<2?'low':x<10?'mid':'high'}">${x.toFixed(2)}×</span>`).join('');document.getElementById('count').textContent=a.length;document.getElementById('low').textContent=a.filter(x=>x<2).length;document.getElementById('mid').textContent=a.filter(x=>x>=2&&x<10).length;document.getElementById('high').textContent=a.filter(x=>x>=10).length}
+function refresh(){render(samples.slice().sort(()=>Math.random()-.5))}
+render(samples);
+</script></body></html>
